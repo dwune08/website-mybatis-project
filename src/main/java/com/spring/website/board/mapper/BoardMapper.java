@@ -1,10 +1,7 @@
 package com.spring.website.board.mapper;
 
 import com.spring.website.board.dto.BoardDTO;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Result;
-import org.apache.ibatis.annotations.Results;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
@@ -27,4 +24,11 @@ public interface BoardMapper {
         ORDER BY b_num desc
     """)
     List<BoardDTO> boardList();
+
+    @Insert(value = """
+        INSERT INTO spring_board(b_name, b_title, b_content, b_pwd)
+        VALUES (#{boardDTO.boardName}, #{boardTitle, #{boardContent}, #{boardPasswd})
+    """)
+    @Options(useGeneratedKeys = true, keyProperty = "boardDTO.boardNumber", keyColumn = "b_num")
+    int boardInsert(BoardDTO boardDTO);
 }

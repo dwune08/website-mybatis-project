@@ -22,4 +22,6 @@ public class ClientBoardController {
         model.addAttribute("boardList", boardList);
         return "client/board/list";
     }
+
+
 }

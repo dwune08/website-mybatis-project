@@ -7,6 +7,26 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css">
 </head>
 <body>
-    게시판 리스트
+    <h2>게시판 리스트</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>순번</th>
+                <th>작성자</th>
+                <th>제목</th>
+                <th>등록일</th>
+                <th>조회수</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="board : ${boardList}" th:object="${board}" th:data-board-id="${boardNumber}">
+                <th th:text="*{boardNumber}"></th>
+                <td th:text="*{boardName}"></td>
+                <td th:text="*{boardTitle}"></td>
+                <td th:text="*{boardDate}"></td>
+                <td th:text="*{boardReadcnt}"></td>
+            </tr>
+        </tbody>
+    </table>
 </body>
 </html>

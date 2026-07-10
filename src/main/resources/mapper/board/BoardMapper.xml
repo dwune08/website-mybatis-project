@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.spring.website.board.mapper.BoardMapper">
+    <!--
+
+    })
+    <resultMap id="boardResult" type="com.spring.website.board.dto.BoardDTO">
+        <result property="boardNumber" column="b_bnum" />
+        <result property="boardName" column="b_name" />
+        <result property="boardTitle" column="b_title" />
+        <result property="boardContent" column="b_content" />
+        <result property="boardDate" column="b_date" />
+        <result property="boardPasswd" column="b_pwd" />
+        <result property="boardReadcnt" column="b_readcnt" />
+    </resultMap>
+
+    <select id="boardList" resultMap="boardResult>
+        SELECT b_num, b_name, b_title, TO_CHAR(b_date, 'YYYY-MM-DD') AS b_date, b_readcnt
+        FROM spring_board
+        ORDER BY b_num desc
+    </select>
+    -->
+
+</mapper>

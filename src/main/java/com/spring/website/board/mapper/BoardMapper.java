@@ -4,6 +4,7 @@ import com.spring.website.board.dto.BoardDTO;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @Mapper
 public interface BoardMapper {
@@ -27,8 +28,19 @@ public interface BoardMapper {
 
     @Insert(value = """
         INSERT INTO spring_board(b_name, b_title, b_content, b_pwd)
-        VALUES (#{boardDTO.boardName}, #{boardTitle, #{boardContent}, #{boardPasswd})
+        VALUES (#{boardName}, #{boardTitle}, #{boardContent}, #{boardPasswd})
     """)
-    @Options(useGeneratedKeys = true, keyProperty = "boardDTO.boardNumber", keyColumn = "b_num")
     int boardInsert(BoardDTO boardDTO);
+
+    @Update("UPDATE spring_board SET b_readcnt = b_readcnt + 1 WHERE b_num=#{boardNumber}")
+    public int readCntUpdate(@Param("boardNumber") int boardNumber);
+
+    @ResultMap("boardResult")
+    @Select("""
+        SELECT b_num, b_name, b_title, b_content,
+               TO_CHAR(b_date, 'YYYY-MM-DD HH24:MI:SS') AS b_date, b_readcnt
+        FROM spring_board
+        WHERE b_num = #{boardNumber}
+    """)
+    Optional<BoardDTO> boardDetail(@Param("boardNumber") int boardNumber);
 }

@@ -1,32 +1,54 @@
 <!DOCTYPE html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+       layout:decorate="~{layout/client/layout}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>게시판 리스트</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css">
+    <title>게시판 목록</title>
 </head>
 <body>
-    <h2>게시판 리스트</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>순번</th>
-                <th>작성자</th>
-                <th>제목</th>
-                <th>등록일</th>
-                <th>조회수</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="board : ${boardList}" th:object="${board}" th:data-board-id="${boardNumber}">
-                <th th:text="*{boardNumber}"></th>
-                <td th:text="*{boardName}"></td>
-                <td th:text="*{boardTitle}"></td>
-                <td th:text="*{boardDate}"></td>
-                <td th:text="*{boardReadcnt}"></td>
-            </tr>
-        </tbody>
-    </table>
+    <section layout:fragment="content" class="py-5 mt-5">
+        <div class="d-flex justify-content-between align-times-center, mb-3">
+            <h3>자유 게시판</h3>
+            <a th:href="@{/board/write}" class="btn btn-primary">글쓰기</a>
+        </div>
+
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>제목</th>
+                    <th>작성자</th>
+                    <th>작성일</th>
+                    <th>조회수</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${boardList == null or #lists. isEmpty(boardList)}">
+                    <td colspan="5" class="text-center">
+                        게시글이 존재하지 않습니다.
+                    </td>
+                </tr>
+
+                <tr th:each="board : ${boardList}">
+                    <td th:text="${board.boardNumber}"></td>
+                    <td>
+                        <a th:href="@{/board/{boardNumber}(boardNumber=${board.boardNumber})}"
+                           th:text="${board.boardTitle}">
+                        </a>
+                    </td>
+                    <td th:text="*{board.boardName}"></td>
+                    <td th:text="*{board.boardDate}"></td>
+                    <td th:text="*{board.boardReadcnt}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <th:block layout:fragment="script">
+        <script>
+            console.log("게시판 목록 화면");
+        </script>
+    </th:block>
 </body>
 </html>

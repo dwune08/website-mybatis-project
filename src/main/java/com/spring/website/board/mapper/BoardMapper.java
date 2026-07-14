@@ -1,6 +1,7 @@
 package com.spring.website.board.mapper;
 
 import com.spring.website.board.dto.BoardDTO;
+import com.spring.website.common.dto.PageRequestDTO;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
@@ -8,7 +9,16 @@ import java.util.Optional;
 
 @Mapper
 public interface BoardMapper {
+    List<BoardDTO> boardList();
+    List<BoardDTO> selectBoardList(PageRequestDTO pageRequestDTO);
+    int boardInsert(BoardDTO boardDTO);
+    int readCntUpdate(@Param("boardNumber") int boardNumber);
+    Optional<BoardDTO> boardDetail(@Param("boardNumber") int boardNumber);
+    int boardUpdate(BoardDTO boardDTO);
+    int boardDelete(@Param("boardNumber") int boardNumber);
+    int passwordConfirm(BoardDTO boardDTO);
 
+    /*
     @Results(id="boardResult", value = {
             @Result(property = "boardNumber", column = "b_num"),
             @Result(property = "boardName", column = "b_name"),
@@ -43,4 +53,22 @@ public interface BoardMapper {
         WHERE b_num = #{boardNumber}
     """)
     Optional<BoardDTO> boardDetail(@Param("boardNumber") int boardNumber);
+
+    @UpdateProvider(type = BoardSqlProvider.class, method = "updateQuery")
+    int boardUpdate(BoardDTO boardDTO);
+
+    @Delete("DELETE FROM spring_board WHERE b_num=#{boardNumber}")
+    int boardDelete(@Param("boardNumber") int boardNumber);
+
+    @Select("""
+        SELECT COUNT(*)
+        FROM spring_board
+        WHERE b_num = #{boardNumber} AND b_pwd = #{boardPasswd}
+    """)
+    int passwordConfirm(BoardDTO boardDTO);
+
+    @ResultMap("boardResult")
+    @SelectProvider(type = BoardSqlProvider.class, method = "boardListQuery")
+    List<BoardDTO> selectBoardList(PageRequestDTO pageRequestDTO);
+    */
 }

@@ -25,3 +25,17 @@ const formReset = (selector) => {
 const locationProcess = (url) => {
     location.href = url;
 }
+
+function dataCheck(itemSelector, outSelector, msg) {
+    const item = document.querySelector(itemSelector);
+    const out = document.querySelector(outSelector);
+    const value = item.value.trim();
+
+    if (value === "") {
+        out.textContent = `${msg} 입력해 주세요`;
+        item.value= "";
+        item.focus();
+        return false;
+    }
+    return true;
+}

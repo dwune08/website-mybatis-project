@@ -2,6 +2,8 @@ package com.spring.website.board.service;
 
 import com.spring.website.board.dto.BoardDTO;
 import com.spring.website.board.mapper.BoardMapper;
+import com.spring.website.common.dto.PageRequestDTO;
+import com.spring.website.common.dto.PageResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -36,5 +38,30 @@ public class BoardServiceImpl implements BoardService {
                 .orElseThrow(() ->
                         new IllegalArgumentException("해당 게시글이 존재하지 않습니다.")
                 );
+    }
+
+    @Override
+    public int boardUpdate(BoardDTO boardDTO) {
+        int result = boardMapper.boardUpdate(boardDTO);
+        if (result == 0) {
+            throw new IllegalArgumentException("게시글 수정에 실패했습니다.");
+        }
+        return result;
+    }
+
+    @Override
+    public int boardDelete(int boardNumber) {
+        return boardMapper.boardDelete(boardNumber);
+    }
+
+    @Override
+    public boolean passwordConfirm(BoardDTO boardDTO) {
+        return boardMapper.passwordConfirm(boardDTO) == 1;
+    }
+
+    @Override
+    public PageResponseDTO<BoardDTO> selectBoardList(PageRequestDTO pageRequestDTO) {
+        List<BoardDTO> boardList = boardMapper.selectBoardList(pageRequestDTO);
+        return new PageResponseDTO<>(boardList, pageRequestDTO);
     }
 }

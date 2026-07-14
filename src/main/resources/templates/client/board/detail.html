@@ -40,8 +40,28 @@
 
         <div class="d-flex justify-content-between align-items-center mt-4">
             <!--비밀번호 입력 영역 -->
-            <div id="pwdFormArea">
-
+            <div id="passwordFormArea" hidden>
+                <form id="passwordForm" class="row g-3">
+                    <input type="hidden" id="passwordBoardNumber" name="boardNumber"
+                           th:value="${board.boardNumber}">
+                    <div class="col-auto">
+                        <label for="boardPasswd" class="visually-hidden">비밀번호</label>
+                        <input type="password" id="boardPasswd" name="boardPasswd"
+                               class="form-control form-control-sm"
+                               placeholder="비밀번호 입력">
+                    </div>
+                    <div class="col-auto">
+                        <button type="button" id="passwordBtn" class="btn btn-secondary btn-sm">
+                            확인
+                        </button>
+                        <button type="button" id="passwordCancelBtn" class="btn btn-secondary btn-sm">
+                            취소
+                        </button>
+                    </div>
+                    <div class="col-auto">
+                        <span id="message" class="align-middle"></span>
+                    </div>
+                </form>
             </div>
             <!--버튼 영역 -->
             <div>

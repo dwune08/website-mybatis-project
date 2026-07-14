@@ -13,6 +13,39 @@
             <a th:href="@{/board/write}" class="btn btn-primary">글쓰기</a>
         </div>
 
+        <div id="boardSearch" class="my-2">
+            <form id="searchForm" th:action="@{/board/list}" method="get">
+                <div class="row g-2 align-items-center">
+                    <div class="col-auto">
+                        <select class="form-select" id="searchType" name="searchType">
+                            <option value="title" th:selected="${pageResponse.pageRequestDTO.searchType == 'title'}">
+                                글 제목
+                            </option>
+                            <option value="name" th:selected="${pageResponse.pageRequestDTO.searchType == 'name'}">
+                                작성자
+                            </option>
+                            <option value="content" th:selected="${pageResponse.pageRequestDTO.searchType == 'content'}">
+                                글 내용
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-auto">
+                        <input type="text" id="keyword" name="keyword" class="form-control" placeholder="검색어를 입력하세요" th:value="${pageResponse.pageRequestDTO.keyword}">
+                    </div>
+
+                    <div class="col-auto">
+                        <button type="submit" id="searchBtn" class="btn btn-primary">
+                            검색
+                        </button>
+                        <a th:href="@{/board/list}" id="allSearchBtn" class="btn btn-outline-secondary">
+                            전체 목록
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+
         <table class="table table-hover">
             <thead>
                 <tr>
@@ -23,7 +56,8 @@
                     <th>조회수</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="list">
+                <!--/*--
                 <tr th:if="${boardList == null or #lists. isEmpty(boardList)}">
                     <td colspan="5" class="text-center">
                         게시글이 존재하지 않습니다.
@@ -41,14 +75,31 @@
                     <td th:text="*{board.boardDate}"></td>
                     <td th:text="*{board.boardReadcnt}"></td>
                 </tr>
+                <--*/-->
+
+                <tr th:if="${pageResponse.list == null or #lists. isEmpty(pageResponse.list)}">
+                    <td colspan="5" class="text-center">
+                        게시글이 존재하지 않습니다.
+                    </td>
+                </tr>
+
+                <tr th:each="board : ${pageResponse.list}">
+                    <td th:text="${board.boardNumber}"></td>
+                    <td>
+                        <a th:href="@{/board/{boardNumber}(boardNumber=${board.boardNumber})}"
+                           th:text="${board.boardTitle}" class="detail">
+                        </a>
+                    </td>
+                    <td th:text="${board.boardName}" class="name"></td>
+                    <td th:text="${board.boardDate}"></td>
+                    <td th:text="${board.boardReadcnt}"></td>
+                </tr>
             </tbody>
         </table>
     </section>
 
     <th:block layout:fragment="script">
-        <script>
-            console.log("게시판 목록 화면");
-        </script>
+        <script th:src="@{/js/board/list.js}" defer></script>
     </th:block>
 </body>
 </html>

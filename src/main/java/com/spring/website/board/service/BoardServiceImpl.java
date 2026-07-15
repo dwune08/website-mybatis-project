@@ -59,9 +59,16 @@ public class BoardServiceImpl implements BoardService {
         return boardMapper.passwordConfirm(boardDTO) == 1;
     }
 
-    @Override
+    /* @Override
     public PageResponseDTO<BoardDTO> selectBoardList(PageRequestDTO pageRequestDTO) {
         List<BoardDTO> boardList = boardMapper.selectBoardList(pageRequestDTO);
         return new PageResponseDTO<>(boardList, pageRequestDTO);
+    } */
+
+    @Override
+    public PageResponseDTO<BoardDTO> selectBoardList(PageRequestDTO pageRequestDTO) {
+        List<BoardDTO> boardList = boardMapper.selectBoardList(pageRequestDTO);
+        int totalCount = boardMapper.selectBoardCount(pageRequestDTO);
+        return new PageResponseDTO<>(boardList, pageRequestDTO, totalCount);
     }
 }

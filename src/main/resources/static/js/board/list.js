@@ -47,7 +47,17 @@ const highlightSearchResult = function () {
 searchForm.addEventListener('submit', function (event) {
     if (!chkData("#keyword", "검색어를")) {
         event.preventDefault();
+        return;
     }
+    document.querySelector("#page").value = 1;
 });
 
 highlightSearchResult();
+
+document.querySelectorAll(".page-item a").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+        event.preventDefault();
+        document.querySelector("#page").value = this.dataset.page;
+        searchForm.submit();
+    });
+});

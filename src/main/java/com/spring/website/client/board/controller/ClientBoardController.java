@@ -37,10 +37,19 @@ public class ClientBoardController {
         return "redirect:/board/list";
     }
 
+    /*
     @GetMapping("/{boardNumber}")
     public String boardDetail(@PathVariable int boardNumber, Model model) {
         BoardDTO boardDTO = boardService.boardDetail(boardNumber);
         model.addAttribute("board", boardDTO);
+        return "client/board/detail";
+    } */
+
+    @GetMapping("/{boardNumber}")
+    public String boardDetail(@PathVariable int boardNumber, @ModelAttribute PageRequestDTO pageRequestDTO, Model model) {
+        BoardDTO boardDTO = boardService.boardDetail(boardNumber);
+        model.addAttribute("board", boardDTO);
+        model.addAttribute("pageRequestDTO", pageRequestDTO);
         return "client/board/detail";
     }
 
@@ -81,6 +90,8 @@ public class ClientBoardController {
         model.addAttribute("pageResponse", pageResponse);
         return "client/board/list";
     }
+
+
 
 
 }

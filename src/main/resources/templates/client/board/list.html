@@ -15,6 +15,10 @@
 
         <div id="boardSearch" class="my-2">
             <form id="searchForm" th:action="@{/board/list}" method="get">
+                <!--/* 페이징 처리를 위한 파라미터 */-->
+                <input type="hidden" name="page" id="page" th:value="${pageResponse.pageRequestDTO.page}">
+                <input type="hidden" name="size" id="size" th:value="${pageResponse.pageRequestDTO.size}">
+
                 <div class="row g-2 align-items-center">
                     <div class="col-auto">
                         <select class="form-select" id="searchType" name="searchType">
@@ -45,57 +49,93 @@
                 </div>
             </form>
         </div>
+        <div class="board-table-height">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>번호</th>
+                        <th>제목</th>
+                        <th>작성자</th>
+                        <th>작성일</th>
+                        <th>조회수</th>
+                    </tr>
+                </thead>
+                <tbody class="list">
+                    <!--/*
+                    <tr th:if="${boardList == null or #lists. isEmpty(boardList)}">
+                        <td colspan="5" class="text-center">
+                            게시글이 존재하지 않습니다.
+                        </td>
+                    </tr>
 
-        <table class="table table-hover">
-            <thead>
-                <tr>
-                    <th>번호</th>
-                    <th>제목</th>
-                    <th>작성자</th>
-                    <th>작성일</th>
-                    <th>조회수</th>
-                </tr>
-            </thead>
-            <tbody class="list">
-                <!--/*--
-                <tr th:if="${boardList == null or #lists. isEmpty(boardList)}">
-                    <td colspan="5" class="text-center">
-                        게시글이 존재하지 않습니다.
-                    </td>
-                </tr>
+                    <tr th:each="board : ${boardList}">
+                        <td th:text="${board.boardNumber}"></td>
+                        <td>
+                            <a th:href="@{/board/{boardNumber}(boardNumber=${board.boardNumber})}"
+                               th:text="${board.boardTitle}">
+                            </a>
+                        </td>
+                        <td th:text="*{board.boardName}"></td>
+                        <td th:text="*{board.boardDate}"></td>
+                        <td th:text="*{board.boardReadcnt}"></td>
+                    </tr>
+                    */-->
 
-                <tr th:each="board : ${boardList}">
-                    <td th:text="${board.boardNumber}"></td>
-                    <td>
-                        <a th:href="@{/board/{boardNumber}(boardNumber=${board.boardNumber})}"
-                           th:text="${board.boardTitle}">
-                        </a>
-                    </td>
-                    <td th:text="*{board.boardName}"></td>
-                    <td th:text="*{board.boardDate}"></td>
-                    <td th:text="*{board.boardReadcnt}"></td>
-                </tr>
-                <--*/-->
+                    <tr th:if="${pageResponse.list == null or #lists. isEmpty(pageResponse.list)}">
+                        <td colspan="5" class="text-center">
+                            게시글이 존재하지 않습니다.
+                        </td>
+                    </tr>
+                    <tr th:each="board : ${pageResponse.list}">
+                        <td th:text="${board.boardNumber}"></td>
+                        <!--/*
+                        <td>
+                            <a th:href="@{/board/{boardNumber} (boardNumber=${board.boardNumber})}"
+                                th:text="${board.boardTitle}" class="detail">
+                            </a>
+                        </td>
+                        */-->
+                        <td>
+                            <a th:href="@{/board/{boardNumber}(boardNumber=${board.boardNumber},
+                                    page=${pageResponse.pageRequestDTO.page},
+                                    size=${pageResponse.pageRequestDTO.size},
+                                    searchType=${pageResponse.pageRequestDTO.searchType},
+                                    keyword=${pageResponse.pageRequestDTO.keyword}
+                                )}"
+                            th:text="${board.boardTitle}" class="detail">
+                            </a>
+                        </td>
+                        <td th:text="${board.boardName}" class="name"></td>
+                        <td th:text="${board.boardDate}"></td>
+                        <td th:text="${board.boardReadcnt}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-                <tr th:if="${pageResponse.list == null or #lists. isEmpty(pageResponse.list)}">
-                    <td colspan="5" class="text-center">
-                        게시글이 존재하지 않습니다.
-                    </td>
-                </tr>
+        <nav th:if="${pageResponse.totalCount > 0}" aria-label="게시판 페이지 이동">
+            <ul class="pagination justify-content-center">
+                 <!--/* 이전 바로가기 10개 존재 여부를 previous 필드의 값으로 확인. */-->
+                 <li class="page-item" th:if="${pageResponse.previous}">
+                     <a href="#" th:data-page="${pageResponse.startPage - 1}" class="page-link">
+                         Previous
+                     </a>
+                 </li>
+                 <!--/* 바로가기 번호 출력*/-->
+                 <li th:each="number : ${#numbers.sequence(pageResponse.startPage, pageResponse.endPage)}"
+                    th:classappend="'page-item ' + ${(pageResponse.pageRequestDTO.page == number) ? 'active' : ''}">
+                    <a href="#" th:data-page="${number}" class="page-link" th:text="${number}"></a>
+                 </li>
 
-                <tr th:each="board : ${pageResponse.list}">
-                    <td th:text="${board.boardNumber}"></td>
-                    <td>
-                        <a th:href="@{/board/{boardNumber}(boardNumber=${board.boardNumber})}"
-                           th:text="${board.boardTitle}" class="detail">
-                        </a>
-                    </td>
-                    <td th:text="${board.boardName}" class="name"></td>
-                    <td th:text="${board.boardDate}"></td>
-                    <td th:text="${board.boardReadcnt}"></td>
-                </tr>
-            </tbody>
-        </table>
+                 <!--/* 다음 바로가기 10개 존재 여부를 next 필드의 값으로 확인.*/-->
+                 <li class="page-item" th:if="${pageResponse.next}">
+                     <a href="#" th:data-page="${pageResponse.endPage + 1}" class="page-link">
+                         Next
+                     </a>
+                 </li>
+             </ul>
+        </nav>
+
     </section>
 
     <th:block layout:fragment="script">

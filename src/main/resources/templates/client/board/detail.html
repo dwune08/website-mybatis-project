@@ -76,8 +76,16 @@
                 <a th:href="@{/board/write}" id="writeFormBtn" class="btn btn-primary">
                     글 쓰기
                 </a>
-
+                <!--*/
                 <a th:href="@{/board/list}" id="boardListBtn" class="btn btn-outline-secondary">
+                    글 목록
+                </a>
+                */-->
+                <a th:href="@{/board/list(page=${pageRequestDTO.page},
+                        size=${pageRequestDTO.size},
+                        searchType=${pageRequestDTO.searchType},
+                        keyword=${pageRequestDTO.keyword}
+                    )}" class="btn btn-outline-secondary">
                     글 목록
                 </a>
             </div>

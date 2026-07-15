@@ -12,12 +12,33 @@
         <result property="boardReadcnt" column="b_readcnt" />
     </resultMap>
 
+    <sql id="boardSearchCondition">
+        <if test="keyword != null and keyword != ''">
+            <choose>
+                <when test="searchType == 'title'">
+                    b_title
+                </when>
+                <when test="searchType == 'content'">
+                    b_content
+                </when>
+                <when test="searchType == 'name'">
+                    b_name
+                </when>
+                <otherwise>
+                    b_title
+                </otherwise>
+            </choose>
+            LIKE '%' || #{keyword} || '%'
+        </if>
+    </sql>
+
     <select id="boardList" resultMap="boardResult">
         SELECT b_num, b_name, b_title, TO_CHAR(b_date, 'YYYY-MM-DD') AS b_date, b_readcnt
         FROM spring_board
         ORDER BY b_num DESC
     </select>
 
+    <!--
     <select id="selectBoardList" parameterType="com.spring.website.common.dto.PageRequestDTO" resultMap="boardResult">
         SELECT b_num, b_name, b_title, TO_CHAR(b_date, 'YYYY-MM-DD') AS b_date, b_readcnt
         FROM spring_board
@@ -41,6 +62,35 @@
             LIKE '%' || #{keyword} || '%'
         </if>
         ORDER BY b_num DESC
+    </select>
+    -->
+
+    <!-- 검색 기능이 포함된 쿼리문
+    <select id="selectBoardList" parameterType="com.spring.website.common.dto.PageRequestDTO" resultMap="boardResult">
+        SELECT b_num, b_name, b_title, TO_CHAR(b_date, 'YYYY-MM-DD') AS b_date, b_readcnt
+        FROM spring_board
+        <where>
+            <include refid="boardSearchCondition"/>
+        </where>
+        ORDER BY b_num DESC
+    </select> -->
+
+    <select id="selectBoardList" parameterType="com.spring.website.common.dto.PageRequestDTO" resultMap="boardResult">
+        SELECT b_num, b_name, b_title, TO_CHAR(b_date, 'YYYY-MM-DD') AS b_date, b_readcnt
+        FROM spring_board
+        <where>
+            <include refid="boardSearchCondition"/>
+        </where>
+        ORDER BY b_num DESC
+        OFFSET #{offset} ROWS FETCH NEXT #{size} ROWS ONLY
+    </select>
+
+    <select id="selectBoardCount" parameterType="com.spring.website.common.dto.PageRequestDTO" resultType="int">
+        SELECT COUNT(*)
+        FROM spring_board
+        <where>
+            <include refid="boardSearchCondition"/>
+        </where>
     </select>
 
     <insert id="boardInsert" parameterType="BoardDTO">

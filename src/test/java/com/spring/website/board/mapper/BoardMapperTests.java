@@ -88,8 +88,12 @@ public class BoardMapperTests {
         /*pageRequestDTO.setSearchType("title");
         pageRequestDTO.setKeyword("노력");*/
 
-        pageRequestDTO.setSearchType("title");
-        pageRequestDTO.setKeyword("동문");
+        /* pageRequestDTO.setSearchType("title");
+        pageRequestDTO.setKeyword("동문"); */
+
+        pageRequestDTO.setPage(1);
+        pageRequestDTO.setSize(10);
+
         boardMapper.selectBoardList(pageRequestDTO).forEach(boardDTO -> log.info(boardDTO.toString()));
     }
 }

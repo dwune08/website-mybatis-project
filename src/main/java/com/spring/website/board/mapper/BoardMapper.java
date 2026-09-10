@@ -2,7 +2,6 @@ package com.spring.website.board.mapper;
 
 import com.spring.website.board.dto.BoardDTO;
 import com.spring.website.common.dto.PageRequestDTO;
-import com.spring.website.common.dto.PageResponseDTO;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
